@@ -1,7 +1,7 @@
 VENV := .venv
 PY   := $(VENV)/bin/python
 
-.PHONY: setup data train test notebooks submit clean
+.PHONY: setup data train test lint notebooks submit clean
 
 setup:
 	python3 -m venv $(VENV)
@@ -16,6 +16,10 @@ train:
 
 test:
 	$(VENV)/bin/pytest -q
+
+lint:
+	$(VENV)/bin/ruff check src tests
+	$(VENV)/bin/ruff format --check src tests
 
 notebooks:
 	$(VENV)/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb

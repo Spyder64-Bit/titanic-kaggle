@@ -31,8 +31,18 @@ ID = "PassengerId"
 COMMON_TITLES = {"Mr", "Mrs", "Miss", "Master"}
 TITLE_ALIASES = {"Mlle": "Miss", "Ms": "Miss", "Mme": "Mrs"}
 
-NUMERIC = ["Pclass", "Age", "FamilySize", "TicketGroup", "LogFarePP", "IsMale", "HasCabin", "IsChild",
-           "GroupSurvival", "GroupKnown"]
+NUMERIC = [
+    "Pclass",
+    "Age",
+    "FamilySize",
+    "TicketGroup",
+    "LogFarePP",
+    "IsMale",
+    "HasCabin",
+    "IsChild",
+    "GroupSurvival",
+    "GroupKnown",
+]
 CATEGORICAL = ["Title", "FamilyType", "Embarked"]
 # Columns consumed by fitted transformers, not fed to the model directly.
 HELPERS = ["Group", "WomanOrChild"]
@@ -62,7 +72,9 @@ def travel_groups(df: pd.DataFrame) -> np.ndarray:
     joins the family even though her surname differs.
     """
     surname = df["Name"].str.split(",").str[0].str.strip()
-    family_key = surname + "|" + df["Pclass"].astype(str) + "|" + df["Ticket"].str[:-1] + "|" + df["Embarked"].astype(str)
+    family_key = (
+        surname + "|" + df["Pclass"].astype(str) + "|" + df["Ticket"].str[:-1] + "|" + df["Embarked"].astype(str)
+    )
     rows = np.arange(len(df))
     edges = []
     for key in (family_key, df["Ticket"]):

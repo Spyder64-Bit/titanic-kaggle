@@ -1,5 +1,7 @@
 # Titanic: Machine Learning from Disaster
 
+[![CI](https://github.com/Spyder64-Bit/titanic-kaggle/actions/workflows/ci.yml/badge.svg)](https://github.com/Spyder64-Bit/titanic-kaggle/actions/workflows/ci.yml)
+
 My solution to the Kaggle [Titanic](https://www.kaggle.com/competitions/titanic) competition: predict which passengers survived the sinking.
 
 **Public leaderboard: 0.80143.** Nested cross-validation: 84.1%.
@@ -73,6 +75,7 @@ Permutation importance shows why the flexible models generalize worse: fare, cab
 make setup       # venv + dependencies (Python ≥ 3.11)
 make data        # download data via the Kaggle API (needs a token and accepted rules)
 make test        # unit tests
+make lint        # ruff lint + format check
 make train       # nested CV of all models, choose one, write submissions/*.csv
 make notebooks   # re-execute both notebooks and regenerate figures
 make submit FILE=submissions/submission_woman_child_group_rule.csv MSG="..."

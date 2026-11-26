@@ -38,8 +38,9 @@ def evaluate(X: pd.DataFrame, y: pd.Series, repeats: int = 3) -> pd.DataFrame:
     for name in CANDIDATES:
         start = time.perf_counter()
         scores = cross_val_score(make_search(name, n_jobs=1), X, y, cv=outer, scoring="accuracy", n_jobs=-1)
-        rows.append({"model": name, "cv_mean": scores.mean(), "cv_std": scores.std(),
-                     "seconds": time.perf_counter() - start})
+        rows.append(
+            {"model": name, "cv_mean": scores.mean(), "cv_std": scores.std(), "seconds": time.perf_counter() - start}
+        )
         print(f"  {name:<22} {scores.mean():.4f} ± {scores.std():.4f}")
     results = pd.DataFrame(rows)
     results["cv_se"] = results["cv_std"] / np.sqrt(outer.get_n_splits())
@@ -77,8 +78,7 @@ def main() -> None:
         print(f"Saved {out.relative_to(ROOT)}")
         best = choose(results)
         top = results.loc[results["cv_mean"].idxmax()]
-        print(f"Highest CV: {top['model']} {top['cv_mean']:.4f} (SE {top['cv_se']:.4f}); "
-              f"simplest within 1 SE: {best}")
+        print(f"Highest CV: {top['model']} {top['cv_mean']:.4f} (SE {top['cv_se']:.4f}); simplest within 1 SE: {best}")
 
     search, preds = fit_and_predict(best, X, y, X_test)
     print(f"\nChosen: {best}  params={search.best_params_ or 'none'}  inner-CV={search.best_score_:.4f}")

@@ -77,18 +77,34 @@ def rate_bars(
     stats = stats[stats["size"] >= min_count]
     if order is not None:
         stats = stats.reindex([o for o in order if o in stats.index])
-    labels = [f"{i}\n(n={n})" for i, n in zip(stats.index, stats["size"])]
+    labels = [f"{i}\n(n={n})" for i, n in zip(stats.index, stats["size"], strict=True)]
 
     bars = ax.bar(labels, stats["mean"], color=color, width=0.62, edgecolor="white", linewidth=2)
-    for bar, rate in zip(bars, stats["mean"]):
+    for bar, rate in zip(bars, stats["mean"], strict=True):
         x = bar.get_x() + bar.get_width() / 2
-        ax.text(x, rate + 0.02, f"{rate:.0%}", ha="center", va="bottom", fontsize=10, color=TEXT,
-                bbox=dict(facecolor="white", edgecolor="none", pad=1))
+        ax.text(
+            x,
+            rate + 0.02,
+            f"{rate:.0%}",
+            ha="center",
+            va="bottom",
+            fontsize=10,
+            color=TEXT,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1),
+        )
 
     overall = df[target].mean()
     ax.axhline(overall, color=REFERENCE, linestyle=(0, (4, 3)), linewidth=1.2, zorder=0.5)
-    ax.text(1.0, overall, f" average {overall:.0%}", transform=ax.get_yaxis_transform(),
-            va="center", ha="left", fontsize=8.5, color=TEXT_MUTED)
+    ax.text(
+        1.0,
+        overall,
+        f" average {overall:.0%}",
+        transform=ax.get_yaxis_transform(),
+        va="center",
+        ha="left",
+        fontsize=8.5,
+        color=TEXT_MUTED,
+    )
 
     ax.set_ylim(0, 1.08)
     ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1.0, decimals=0))
