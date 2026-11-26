@@ -1,0 +1,7 @@
+model,cv_mean,cv_std,seconds,cv_se
+Gender baseline,0.7867,0.0209,1.8048,0.0054
+Woman-child-group rule,0.8414,0.0261,0.1984,0.0067
+Logistic regression,0.8391,0.0165,2.1669,0.0043
+SVM (RBF),0.8429,0.0232,4.4404,0.006
+Random forest,0.8443,0.0225,39.4574,0.0058
+Gradient boosting,0.8421,0.0194,18.5606,0.005

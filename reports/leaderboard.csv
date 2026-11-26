@@ -1,0 +1,4 @@
+date,model,features,cv_mean,public_score
+2026-11-26,Gradient boosting,"title, family, ticket, fare, cabin",0.8313,0.76315
+2026-11-26,Random forest,"+ group survival",0.8443,0.77990
+2026-11-26,Woman-child-group rule,"sex, title, group survival",0.8414,0.80143

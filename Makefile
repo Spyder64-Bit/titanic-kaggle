@@ -1,0 +1,29 @@
+VENV := .venv
+PY   := $(VENV)/bin/python
+
+.PHONY: setup data train test notebooks submit clean
+
+setup:
+	python3 -m venv $(VENV)
+	$(VENV)/bin/pip install -r requirements.txt
+
+data:
+	$(VENV)/bin/kaggle competitions download -c titanic -p data/raw
+	cd data/raw && unzip -o titanic.zip && rm titanic.zip
+
+train:
+	$(PY) -m titanic.train
+
+test:
+	$(VENV)/bin/pytest -q
+
+notebooks:
+	$(VENV)/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
+
+# Usage: make submit FILE=submissions/submission_woman_child_group_rule.csv MSG="..."
+submit:
+	$(VENV)/bin/kaggle competitions submit -c titanic -f $(FILE) -m "$(MSG)"
+
+clean:
+	rm -rf data/processed/* submissions/*.csv
+	find . -name __pycache__ -prune -exec rm -rf {} +
