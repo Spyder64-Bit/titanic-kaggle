@@ -1,0 +1,14 @@
+{
+  "id": "giorgiocaruso/titanic-two-rules-beat-a-random-forest",
+  "title": "Titanic: Two Rules Beat a Random Forest",
+  "code_file": "titanic-group-rule.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["titanic"],
+  "kernel_sources": [],
+  "keywords": ["beginner"]
+}

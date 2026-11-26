@@ -93,6 +93,7 @@ make submit FILE=submissions/submission_woman_child_group_rule.csv MSG="..."
 │   ├── models.py        # candidate models (incl. rule models) and grids
 │   ├── train.py         # nested CV, one-SE selection, submission
 │   └── plotting.py      # shared chart style
+├── kaggle/              # self-contained Kaggle notebook + kernel metadata
 ├── tests/               # unit tests (leakage checks, imputation, rules)
 ├── reports/
 │   ├── figures/         # charts used here

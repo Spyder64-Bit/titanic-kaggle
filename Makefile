@@ -1,7 +1,7 @@
 VENV := .venv
 PY   := $(VENV)/bin/python
 
-.PHONY: setup data train test lint notebooks submit clean
+.PHONY: setup data train test lint notebooks submit kaggle-push clean
 
 setup:
 	python3 -m venv $(VENV)
@@ -27,6 +27,10 @@ notebooks:
 # Usage: make submit FILE=submissions/submission_woman_child_group_rule.csv MSG="..."
 submit:
 	$(VENV)/bin/kaggle competitions submit -c titanic -f $(FILE) -m "$(MSG)"
+
+# Upload/update the self-contained notebook in kaggle/ to Kaggle
+kaggle-push:
+	$(VENV)/bin/kaggle kernels push -p kaggle
 
 clean:
 	rm -rf data/processed/* submissions/*.csv

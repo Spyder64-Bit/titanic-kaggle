@@ -16,3 +16,6 @@ kaggle.json
 # Build artifacts
 *.egg-info/
 .pytest_cache/
+
+# Kaggle notebook output
+kaggle/submission.csv
