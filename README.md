@@ -6,6 +6,8 @@ My solution to the Kaggle [Titanic](https://www.kaggle.com/competitions/titanic)
 
 **Public leaderboard: 0.80143.** Nested cross-validation: 84.1%.
 
+📓 Short version as a Kaggle notebook: **[Titanic: Two Rules Beat a Random Forest](https://www.kaggle.com/code/giorgiocaruso/titanic-two-rules-beat-a-random-forest)**
+
 The final model is a two-line rule built on one engineered feature. Tuned random forests and gradient boosting score the same in cross-validation but worse on the leaderboard. Finding out why was the most interesting part of the project.
 
 ![Model comparison](reports/figures/model_comparison.png)
